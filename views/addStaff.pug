@@ -1,0 +1,25 @@
+extends layout
+
+block content
+  .header
+    h1.title Add New Staff Member
+    a.btn.btn-warning(href="/admin/staff") Back to Staff List
+
+  form(action="/admin/staff/add" method="POST")
+    .form-group
+      label.form-label(for="name") Full Name
+      input.form-input(type="text" id="name" name="name" required)
+    
+    .form-group
+      label.form-label(for="email") Email
+      input.form-input(type="email" id="email" name="email" required)
+    
+    .form-group
+      label.form-label(for="phone") Phone Number
+      input.form-input(type="tel" id="phone" name="phone" required)
+    
+    .form-group
+      label.form-label(for="position") Position
+      input.form-input(type="text" id="position" name="position" required)
+    
+    button.btn.btn-primary(type="submit") Add Staff Member 

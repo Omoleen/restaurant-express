@@ -1,0 +1,22 @@
+extends layout
+
+block content
+  .header
+    h1.title Staff Management
+    a.btn.btn-primary(href="/admin/staff/add") Add New Staff Member
+
+  .grid
+    each member in staff
+      .card
+        h2= member.name
+        p.position= member.position
+        p.email= member.email
+        p.phone= member.phone
+        .card-actions
+          a.btn.btn-warning(href=`/admin/staff/update?id=${member._id}`) Edit
+          form(action=`/admin/staff/delete` method="POST" style="display: inline;")
+            input(type="hidden" name="id" value=member._id)
+            button.btn.btn-danger(type="submit" onclick="return confirm('Are you sure you want to delete this staff member?')") Delete
+
+    else
+      .alert.alert-info No staff members found. 

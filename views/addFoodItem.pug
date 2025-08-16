@@ -1,0 +1,31 @@
+extends layout
+
+block content
+  .header
+    h1.title Add New Menu Item
+    a.btn.btn-warning(href="/admin/food-items") Back to Menu Items
+
+  form(action="/admin/food-items/add" method="POST")
+    .form-group
+      label.form-label(for="name") Item Name
+      input.form-input(type="text" id="name" name="name" required)
+    
+    .form-group
+      label.form-label(for="price") Price
+      input.form-input(type="number" id="price" name="price" step="0.01" min="0" required)
+    
+    .form-group
+      label.form-label(for="category") Category
+      input.form-input(type="text" id="category" name="category" required)
+    
+    .form-group
+      label.form-label(for="description") Description
+      textarea.form-input(id="description" name="description" rows="3" required)
+    
+    .form-group
+      label.form-label(for="isAvailable") Availability
+      select.form-input(id="isAvailable" name="isAvailable")
+        option(value="true") Available
+        option(value="false") Not Available
+    
+    button.btn.btn-primary(type="submit") Add Menu Item 

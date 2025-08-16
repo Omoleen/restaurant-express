@@ -1,0 +1,27 @@
+extends layout
+
+block content
+  .header
+    h1.title Update Staff Member
+    a.btn.btn-warning(href="/admin/staff") Back to Staff List
+
+  form(action="/admin/staff/update" method="POST")
+    input(type="hidden" name="id" value=staffMember._id)
+    
+    .form-group
+      label.form-label(for="name") Full Name
+      input.form-input(type="text" id="name" name="name" value=staffMember.name required)
+    
+    .form-group
+      label.form-label(for="email") Email
+      input.form-input(type="email" id="email" name="email" value=staffMember.email required)
+    
+    .form-group
+      label.form-label(for="phone") Phone Number
+      input.form-input(type="tel" id="phone" name="phone" value=staffMember.phone required)
+    
+    .form-group
+      label.form-label(for="position") Position
+      input.form-input(type="text" id="position" name="position" value=staffMember.position required)
+    
+    button.btn.btn-primary(type="submit") Update Staff Member 

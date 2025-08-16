@@ -1,0 +1,33 @@
+extends layout
+
+block content
+  .header
+    h1.title Update Menu Item
+    a.btn.btn-warning(href="/admin/food-items") Back to Menu Items
+
+  form(action="/admin/food-items/update" method="POST")
+    input(type="hidden" name="id" value=foodItem._id)
+    
+    .form-group
+      label.form-label(for="name") Item Name
+      input.form-input(type="text" id="name" name="name" value=foodItem.name required)
+    
+    .form-group
+      label.form-label(for="price") Price
+      input.form-input(type="number" id="price" name="price" step="0.01" min="0" value=foodItem.price required)
+    
+    .form-group
+      label.form-label(for="category") Category
+      input.form-input(type="text" id="category" name="category" value=foodItem.category required)
+    
+    .form-group
+      label.form-label(for="description") Description
+      textarea.form-input(id="description" name="description" rows="3" required)= foodItem.description
+    
+    .form-group
+      label.form-label(for="isAvailable") Availability
+      select.form-input(id="isAvailable" name="isAvailable")
+        option(value="true" selected=foodItem.isAvailable) Available
+        option(value="false" selected=!foodItem.isAvailable) Not Available
+    
+    button.btn.btn-primary(type="submit") Update Menu Item 

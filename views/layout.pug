@@ -1,0 +1,21 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title Restaurant Management System
+    link(rel="stylesheet", href="/css/styles.css")
+  body
+    nav.nav
+      .container
+        .nav-content
+          a.nav-brand(href="/admin") Restaurant CMS
+          ul.nav-links
+            li
+              a.nav-link(href="/admin/food-items") Menu Items
+            li
+              a.nav-link(href="/admin/staff") Staff
+
+    main.main-content
+      .container
+        block content
